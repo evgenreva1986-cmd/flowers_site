@@ -1,11 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Доставка - Lavander Hill</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" href="logo_ikonka.ico" type="image/x-icon">
 </head>
 <body>
-    hello
+
+  <!-- БОКОВОЙ СЛАЙДЕР (МЕНЮ) -->
+  <div id="side-slider" class="side-slider" aria-hidden="true">
+    <div class="slider-overlay" id="slider-overlay"></div>
+    <div class="slider-content">
+      <button class="close-btn" id="close-slider" aria-label="Закрити меню">&times;</button>
+      <div class="slider-logo">
+        <span>Lavander Hill</span>
+      </div>
+      <nav class="slider-nav">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="buyer.html">Покупцю</a></li>
+          <li><a href="payment.html">Оплата</a></li>
+          <li><a href="delivery.html">Доставка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="burger-btn" id="open-slider" aria-label="Відкрити меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="brand" aria-label="Головна сторінка">
+          <img src="logo.jpg" alt="Lavander Hill Logo" class="brand-img" style="height: 60px; width: auto; vertical-align: middle; margin-right: 8px;">
+          <span class="brand-name">Lavander Hill</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Навігація по сайту">
+        <ul>
+          <li><a href="index.html#catalog">Каталог</a></li>
+          <li><a href="index.html#about">Про магазин</a></li>
+          <li><a href="index.html#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="index.html#catalog">Каталог</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Способи доставки</h2>
+        <p>Обирайте зручний варіант отримання замовлення</p>
+      </div>
+
+      <div class="info-card-grid">
+        <article class="info-card">
+          <h3>🚚 Доставка по Україні</h3>
+          <p>Відправляємо замовлення поштовими службами в надійній упаковці, щоб рослини та вироби доїхали в цілісності.</p>
+        </article>
+
+        <article class="info-card">
+          <h3>🏙️ Доставка по місту та самовивіз</h3>
+          <p>Доставка у зручний для вас час за домовленістю або самовивіз після підтвердження замовлення.</p>
+        </article>
+
+        <article class="info-card">
+          <h3>⏱️ Терміни відправки</h3>
+          <p>Комплектуємо та відправляємо замовлення в найкоротші терміни після оформлення.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lavander Hill - Family Farm. Всі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

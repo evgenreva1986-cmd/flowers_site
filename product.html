@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детальний перегляд товару - Lavander Hill</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" href="logo_ikonka.ico" type="image/x-icon">
+</head>
+<body>
+
+  <!-- БОКОВОЙ СЛАЙДЕР (МЕНЮ) -->
+  <div id="side-slider" class="side-slider" aria-hidden="true">
+    <div class="slider-overlay" id="slider-overlay"></div>
+    <div class="slider-content">
+      <button class="close-btn" id="close-slider" aria-label="Закрити меню">&times;</button>
+      <div class="slider-logo">
+        <span>Lavander Hill</span>
+      </div>
+      <nav class="slider-nav">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="buyer.html">Покупцю</a></li>
+          <li><a href="payment.html">Оплата</a></li>
+          <li><a href="delivery.html">Доставка</a></li>
+          <li><a href="cart.html">Кошик</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- БОКОВА ПАНЕЛЬ КОШИКА -->
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-panel" aria-label="Кошик замовлень">
+      <div class="cart-header">
+        <h3>Ваш кошик</h3>
+        <button class="close-btn" id="close-cart" aria-label="Закрити кошик">&times;</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <!-- Сюди JS підставляє товари -->
+      </div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-total-row">
+          <span>До оплати:</span>
+          <strong id="cart-total">₴ 0</strong>
+        </div>
+        <button class="btn btn-primary cart-checkout-btn" id="cart-checkout">Оформити замовлення</button>
+        <p class="cart-note">Товари збережені, але ще не оплачені</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="burger-btn" id="open-slider" aria-label="Відкрити меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="index.html" class="brand" aria-label="Головна сторінка">
+          <img src="logo.jpg" alt="Lavander Hill Logo" class="brand-img" style="height: 60px; width: auto; vertical-align: middle; margin-right: 8px;">
+          <span class="brand-name">Lavander Hill</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Навігація по сайту">
+        <ul>
+          <li><a href="index.html#catalog">Каталог</a></li>
+          <li><a href="index.html#about">Про магазин</a></li>
+          <li><a href="index.html#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="index.html#catalog" aria-label="Перейти до каталогу">Каталог</a>
+        <button class="cart-toggle-btn" id="open-cart" aria-label="Відкрити кошик">
+          <svg class="cart-icon cart-icon-empty" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 14H28L25 28C24.7 29.4 23.5 30.5 22 30.5H14C12.5 30.5 11.3 29.4 11 28L8 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M6.5 14C6.5 12.6 7.6 11.5 9 11.5H27C28.4 11.5 29.5 12.6 29.5 14H6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.5 18.5H25.5M11.5 23H24.5M12.5 27H23.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M14 14L13 30M18 14V30.5M22 14L23 30" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+          <svg class="cart-icon cart-icon-full" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 11.5V4M13 11.5L10.5 6.5M23 11.5L25.5 6.5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="18" cy="4.2" r="2" fill="#7c3aed"/>
+            <circle cx="15.8" cy="6.2" r="1.5" fill="#a78bfa"/>
+            <circle cx="20.2" cy="6.2" r="1.5" fill="#a78bfa"/>
+            <circle cx="10.2" cy="6.2" r="1.8" fill="#8b5cf6"/>
+            <circle cx="25.8" cy="6.2" r="1.8" fill="#8b5cf6"/>
+            <circle cx="13.5" cy="9" r="1.6" fill="#c4b5fd"/>
+            <circle cx="22.5" cy="9" r="1.6" fill="#c4b5fd"/>
+            <path d="M8 14H28L25 28C24.7 29.4 23.5 30.5 22 30.5H14C12.5 30.5 11.3 29.4 11 28L8 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M6.5 14C6.5 12.6 7.6 11.5 9 11.5H27C28.4 11.5 29.5 12.6 29.5 14H6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.5 18.5H25.5M11.5 23H24.5M12.5 27H23.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M14 14L13 30M18 14V30.5M22 14L23 30" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container product-page">
+    <!-- Хлібні крихти як у Rozetka -->
+    <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+      <a href="index.html">Головна</a>
+      <span>/</span>
+      <a href="index.html#catalog">Каталог</a>
+      <span>/</span>
+      <span id="product-breadcrumb">Кошик для квітів 25 см</span>
+    </nav>
+
+    <!-- Верхня частина: назва + рейтинг та код -->
+    <div class="product-header-bar">
+      <h1 id="product-title">Кошик для квітів 25 см (еко-ротанг)</h1>
+      <div class="product-meta-top">
+        <span class="product-rating" id="product-summary-rating">
+          <span id="product-stars-display">☆☆☆☆☆</span>
+          <a href="#section-reviews" id="product-reviews-count-link">Немає оцінок · Залишити відгук</a>
+        </span>
+        <span class="product-sku">Код: <strong>LH-2026-025</strong></span>
+      </div>
+    </div>
+
+    <!-- Вкладки навігації по товару -->
+    <div class="product-tabs" role="tablist" aria-label="Інформація про товар">
+      <button class="tab-btn active" type="button" data-target="section-about">Усе про товар</button>
+      <button class="tab-btn" type="button" data-target="section-specs">Характеристики</button>
+      <button class="tab-btn" type="button" data-target="section-reviews" id="tab-reviews-btn">Відгуки (0)</button>
+    </div>
+
+    <!-- Основна сітка: Галерея (ліворуч) + Блок покупки (праворуч) -->
+    <section class="product-main-grid">
+      <!-- Галерея -->
+      <div class="product-gallery">
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <button type="button" class="thumb-btn active" data-img="WhatsApp Image 2026-11-02 at 10.08.55 (1).jpeg">
+            <img src="WhatsApp Image 2026-11-02 at 10.08.55 (1).jpeg" alt="Фото 1">
+          </button>
+          <button type="button" class="thumb-btn" data-img="WhatsApp Image 2026-11-02 at 10.08.55 (2).jpeg">
+            <img src="WhatsApp Image 2026-11-02 at 10.08.55 (2).jpeg" alt="Фото 2">
+          </button>
+          <button type="button" class="thumb-btn" data-img="WhatsApp Image 2026-11-02 at 10.08.55 (4).jpeg">
+            <img src="WhatsApp Image 2026-11-02 at 10.08.55 (4).jpeg" alt="Фото 3">
+          </button>
+        </div>
+        <div class="gallery-main">
+          <img id="main-product-img" src="WhatsApp Image 2026-11-02 at 10.08.55 (1).jpeg" alt="Кошик для квітів 25 см">
+        </div>
+      </div>
+
+      <!-- Правий блок покупки (у стилі Rozetka) -->
+      <div class="product-buy-column">
+        <div class="buy-box">
+          <div class="availability-badge">
+            <span class="dot"></span> Є в наявності
+          </div>
+
+          <div class="buy-price-row">
+            <span class="buy-price" id="product-price">₴ 740</span>
+          </div>
+
+          <div class="buy-actions">
+            <button type="button" class="btn btn-primary buy-now-btn" id="product-buy-now">Купити</button>
+            <button type="button" class="btn btn-small product-add-cart-btn" id="product-add-cart">У кошик</button>
+          </div>
+          <p class="buy-seller">Продавець: <strong>Lavander Hill Family Farm</strong></p>
+        </div>
+
+        <div class="info-box">
+          <h3>Доставка</h3>
+          <ul class="info-list">
+            <li><strong>Нова Пошта</strong> — відправлення 1–2 дні по Україні</li>
+            <li><strong>Кур'єр по місту</strong> — у зручний для вас час</li>
+            <li><strong>Самовивіз</strong> — безкоштовно з нашої ферми</li>
+          </ul>
+          <a href="delivery.html" class="info-link">Детальніше про доставку →</a>
+        </div>
+
+        <div class="info-box">
+          <h3>Оплата та гарантія</h3>
+          <ul class="info-list">
+            <li>Оплата карткою Visa/Mastercard або при отриманні</li>
+            <li>Обмін або повернення протягом 14 днів</li>
+          </ul>
+          <a href="payment.html" class="info-link">Детальніше про оплату →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секція опису -->
+    <section class="product-section-box" id="section-about">
+      <h2>Опис товару</h2>
+      <p id="product-description">
+        Стильний плетений кошик ручної роботи з міцного еко-ротангу. Ідеально підходить для лаванди, садових квітів та кімнатних рослин. Стійкий до вологи, ультрафіолету та перепадів температур — можна використовувати як удома, так і на терасі чи в саду.
+      </p>
+      <ul class="feature-bullets">
+        <li>Ручна робота майстрів сімейної ферми Lavander Hill</li>
+        <li>Екологічний матеріал, який не вигоряє на сонці</li>
+        <li>Акуратне плетіння та посилене дно</li>
+      </ul>
+    </section>
+
+    <!-- Секція характеристик -->
+    <section class="product-section-box" id="section-specs">
+      <h2>Характеристики</h2>
+      <table class="specs-table">
+        <tbody>
+          <tr>
+            <th>Тип виробу</th>
+            <td id="spec-type">Плетений кошик / кашпо</td>
+          </tr>
+          <tr>
+            <th>Діаметр / Розмір</th>
+            <td id="spec-size">25 см</td>
+          </tr>
+          <tr>
+            <th>Матеріал</th>
+            <td id="spec-material">Еко-ротанг (вологостійкий)</td>
+          </tr>
+          <tr>
+            <th>Призначення</th>
+            <td id="spec-purpose">Для дому, балкону, тераси та саду</td>
+          </tr>
+          <tr>
+            <th>Виробник</th>
+            <td>Lavander Hill (Україна)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Секція відгуків та оцінки -->
+    <section class="product-section-box" id="section-reviews">
+      <h2>Відгуки та оцінка покупців</h2>
+
+      <form class="review-form" id="review-form">
+        <h3>Написати відгук</h3>
+
+        <div class="form-field">
+          <label>Ваша оцінка товару:</label>
+          <div class="star-rating-input" id="star-rating-input" role="radiogroup" aria-label="Оцінка від 1 до 5 зірок">
+            <button type="button" class="star-btn" data-rating="1" aria-label="1 зірка">★</button>
+            <button type="button" class="star-btn" data-rating="2" aria-label="2 зірки">★</button>
+            <button type="button" class="star-btn" data-rating="3" aria-label="3 зірки">★</button>
+            <button type="button" class="star-btn" data-rating="4" aria-label="4 зірки">★</button>
+            <button type="button" class="star-btn" data-rating="5" aria-label="5 зірок">★</button>
+          </div>
+          <span class="rating-hint" id="rating-hint">Оберіть оцінку від 1 до 5 зірок</span>
+        </div>
+
+        <div class="form-field">
+          <label for="review-author">Ваше ім'я</label>
+          <input type="text" id="review-author" name="author" placeholder="Введіть ваше ім'я" required>
+        </div>
+
+        <div class="form-field">
+          <label for="review-text">Ваш відгук</label>
+          <textarea id="review-text" name="text" rows="4" placeholder="Поділіться враженнями про товар..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Опублікувати відгук</button>
+      </form>
+
+      <div class="reviews-list" id="reviews-list">
+        <!-- Відгуки рендеряться з localStorage -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lavander Hill - Family Farm. Всі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

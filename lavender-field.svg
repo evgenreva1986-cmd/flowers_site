@@ -1,0 +1,121 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7b2d8" stop-opacity=".05"/>
+      <stop offset=".35" stop-color="#9d7db7" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#617b50" stop-opacity=".48"/>
+    </linearGradient>
+
+    <linearGradient id="stem" x2="1" y2="0">
+      <stop stop-color="#476d42"/>
+      <stop offset=".5" stop-color="#77945c"/>
+      <stop offset="1" stop-color="#496b3c"/>
+    </linearGradient>
+
+    <linearGradient id="flower" x2="1" y2="1">
+      <stop stop-color="#e0c9f2"/>
+      <stop offset=".4" stop-color="#a77acb"/>
+      <stop offset="1" stop-color="#67428e"/>
+    </linearGradient>
+
+    <g id="sprig" stroke-linecap="round">
+      <!-- Основне стебло -->
+      <path d="M50 310 Q45 220 54 120 Q57 80 51 30"
+            fill="none" stroke="url(#stem)" stroke-width="4"/>
+
+      <!-- Бічні гілочки -->
+      <g fill="none" stroke="#66864e" stroke-width="2.7">
+        <path d="M51 250 Q25 210 14 180"/>
+        <path d="M49 220 Q75 190 87 157"/>
+        <path d="M51 185 Q28 157 20 128"/>
+        <path d="M54 160 Q79 134 84 105"/>
+        <path d="M53 130 Q33 105 31 77"/>
+        <path d="M54 108 Q72 84 72 58"/>
+        <path d="M52 88 Q40 65 43 45"/>
+      </g>
+
+      <!-- Листя -->
+      <g fill="#66864e">
+        <path d="M48 270 Q18 270 8 245 Q35 243 48 270Z"/>
+        <path d="M49 252 Q75 244 88 221 Q63 222 49 252Z"/>
+        <path d="M49 224 Q23 218 13 195 Q39 194 49 224Z"/>
+        <path d="M52 203 Q78 195 91 172 Q66 175 52 203Z"/>
+        <path d="M51 184 Q29 174 22 151 Q43 155 51 184Z"/>
+        <path d="M54 166 Q77 155 87 134 Q64 138 54 166Z"/>
+        <path d="M53 145 Q34 135 31 113 Q49 119 53 145Z"/>
+        <path d="M55 126 Q75 112 80 91 Q59 101 55 126Z"/>
+        <path d="M53 105 Q39 88 42 68 Q57 81 53 105Z"/>
+      </g>
+
+      <!-- Квітковий колос -->
+      <g fill="url(#flower)" stroke="#76539b" stroke-width="1">
+        <path d="M42 37 Q28 27 39 12 Q52 17 49 34Z"/>
+        <path d="M55 32 Q48 15 61 7 Q72 20 59 35Z"/>
+        <path d="M44 52 Q25 45 33 29 Q48 33 50 48Z"/>
+        <path d="M57 49 Q52 31 68 25 Q76 42 61 54Z"/>
+        <path d="M43 69 Q25 62 32 47 Q47 49 50 66Z"/>
+        <path d="M57 66 Q55 48 72 43 Q79 60 61 72Z"/>
+        <path d="M43 85 Q27 77 34 63 Q48 67 50 82Z"/>
+        <path d="M58 84 Q58 66 74 62 Q81 78 62 89Z"/>
+        <path d="M45 101 Q30 94 38 80 Q51 84 52 98Z"/>
+        <path d="M58 101 Q59 83 75 80 Q81 97 62 106Z"/>
+        <path d="M47 117 Q34 111 40 99 Q53 102 54 115Z"/>
+        <path d="M57 117 Q59 101 73 99 Q78 114 61 122Z"/>
+      </g>
+
+      <!-- Світлі пелюстки -->
+      <g fill="#e6d4f2" opacity=".9">
+        <circle cx="39" cy="17" r="3"/>
+        <circle cx="62" cy="12" r="3"/>
+        <circle cx="34" cy="34" r="3"/>
+        <circle cx="69" cy="30" r="3"/>
+        <circle cx="34" cy="52" r="3"/>
+        <circle cx="73" cy="48" r="3"/>
+        <circle cx="37" cy="68" r="3"/>
+        <circle cx="75" cy="67" r="3"/>
+        <circle cx="41" cy="86" r="3"/>
+        <circle cx="76" cy="84" r="3"/>
+        <circle cx="45" cy="103" r="3"/>
+        <circle cx="72" cy="102" r="3"/>
+      </g>
+    </g>
+
+    <!-- Повторюваний ряд кущів -->
+    <pattern id="plants" width="145" height="320" patternUnits="userSpaceOnUse">
+      <use href="#sprig" transform="translate(10 5) scale(.8)"/>
+      <use href="#sprig" transform="translate(65 35) scale(.95)"/>
+      <use href="#sprig" transform="translate(115 0) scale(.72)"/>
+    </pattern>
+
+    <pattern id="smallPlants" width="95" height="190" patternUnits="userSpaceOnUse">
+      <use href="#sprig" transform="translate(0 0) scale(.48)"/>
+      <use href="#sprig" transform="translate(45 20) scale(.52)"/>
+    </pattern>
+  </defs>
+
+  <!-- М'який фон землі -->
+  <path d="M0 300 Q400 230 800 300 T1600 270 V700 H0Z"
+        fill="url(#ground)"/>
+
+  <!-- Далекі ряди -->
+  <g opacity=".45">
+    <path d="M0 240 H1600 V390 H0Z" fill="url(#smallPlants)"/>
+    <path d="M0 320 H1600 V490 H0Z" fill="url(#smallPlants)"/>
+  </g>
+
+  <!-- Середні ряди -->
+  <g opacity=".78">
+    <path d="M0 365 H1600 V590 H0Z" fill="url(#plants)"/>
+    <path d="M0 430 H1600 V650 H0Z" fill="url(#plants)"/>
+  </g>
+
+  <!-- Передній план: великі густі кущі -->
+  <g opacity=".98">
+    <path d="M0 495 H1600 V700 H0Z" fill="url(#plants)"/>
+    <path d="M0 555 H1600 V700 H0Z" fill="url(#plants)"/>
+  </g>
+
+  <!-- Тонка повітряна перспектива -->
+  <rect width="1600" height="700" fill="url(#ground)" opacity=".25"/>
+</svg>
